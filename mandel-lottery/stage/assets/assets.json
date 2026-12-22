@@ -1,0 +1,54 @@
+{
+  "models": {
+    "table": "table/WoodenTable_01_1k.gltf",
+    "chair": "chair/WoodenChair_01_1k.gltf",
+    "desk": "desk/metal_office_desk_1k.gltf",
+    "register": "register/CashRegister_01_1k.gltf",
+    "rack": "rack/steel_frame_shelves_01_1k.gltf",
+    "cardboard": "cardboard/cardboard_box_01_1k.gltf",
+    "crate": "crate/wooden_crate_01_1k.gltf",
+    "books": "books/book_encyclopedia_set_01_1k.gltf",
+    "clock": "clock/wall_clock_1k.gltf",
+    "ind_lamp": "ind_lamp/hanging_industrial_lamp_1k.gltf",
+    "desk_lamp": "desk_lamp/desk_lamp_arm_01_1k.gltf",
+    "suitcase": "suitcase/vintage_suitcase_1k.gltf",
+    "plant": "plant/calathea_orbifolia_01_1k.gltf",
+    "cabinet": "cabinet/drawer_cabinet_1k.gltf",
+    "armchair": "armchair/ArmChair_01_1k.gltf",
+    "frame": "frame/fancy_picture_frame_01_1k.gltf",
+    "laptop": "laptop/classic_laptop_1k.gltf"
+  },
+  "textures": {
+    "planks": {
+      "map": "planks/map.jpg",
+      "normalMap": "planks/normalMap.jpg",
+      "roughnessMap": "planks/roughnessMap.jpg"
+    },
+    "blue_plaster": {
+      "map": "blue_plaster/map.jpg",
+      "normalMap": "blue_plaster/normalMap.jpg",
+      "roughnessMap": "blue_plaster/roughnessMap.jpg"
+    },
+    "red_brick": {
+      "map": "red_brick/map.jpg",
+      "normalMap": "red_brick/normalMap.jpg",
+      "roughnessMap": "red_brick/roughnessMap.jpg"
+    },
+    "store_tile": {
+      "map": "store_tile/map.jpg",
+      "normalMap": "store_tile/normalMap.jpg",
+      "roughnessMap": "store_tile/roughnessMap.jpg"
+    },
+    "concrete": {
+      "map": "concrete/map.jpg",
+      "normalMap": "concrete/normalMap.jpg",
+      "roughnessMap": "concrete/roughnessMap.jpg"
+    }
+  },
+  "hdris": {
+    "hdri_study": "hdri_study/sky.hdr",
+    "hdri_warehouse": "hdri_warehouse/sky.hdr",
+    "hdri_store": "hdri_store/sky.hdr",
+    "hdri_hq": "hdri_hq/sky.hdr"
+  }
+}

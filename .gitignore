@@ -1,0 +1,7 @@
+stylericks-clipskit/
+node_modules/
+mandel-lottery/work/
+mandel-lottery/stage/data/
+mandel-lottery/stage/frames/
+mandel-lottery/stage/stills/
+*.mp4

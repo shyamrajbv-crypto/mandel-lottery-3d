@@ -1,0 +1,194 @@
+name: Render Stefan Mandel Short (Parallel Swangle Max Workers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'stills (parallel preview contact sheet of all 44 shots) or full (16-shard parallel 1080x1920 render + audio)'
+        required: true
+        default: 'stills'
+        type: choice
+        options:
+          - stills
+          - full
+      quality:
+        description: 'Render quality'
+        required: true
+        default: 'standard'
+        type: choice
+        options:
+          - preview
+          - standard
+          - high
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright & Chromium
+        working-directory: mandel-lottery/stage
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install chromium
+      - name: Export story frames (2690 @ 30fps), character cards & textures
+        working-directory: mandel-lottery/stage
+        run: node export.mjs data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: export-data
+          path: mandel-lottery/stage/data
+          retention-days: 3
+
+  stills-shard:
+    needs: export
+    if: ${{ inputs.mode == 'stills' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+          - { id: 0, frames: '30,91,152,213,275,336,397,458,519,580,641' }
+          - { id: 1, frames: '702,764,825,886,947,1008,1069,1130,1192,1253,1314' }
+          - { id: 2, frames: '1375,1436,1497,1558,1620,1681,1742,1803,1864,1925,1986' }
+          - { id: 3, frames: '2048,2109,2170,2231,2292,2353,2414,2476,2537,2598,2659' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          name: export-data
+          path: mandel-lottery/stage/data
+      - name: Install Playwright & Chromium
+        working-directory: mandel-lottery/stage
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install chromium
+      - name: Render preview stills shard ${{ matrix.shard.id }}
+        working-directory: mandel-lottery/stage
+        run: |
+          python3 build.py
+          node render.mjs --data data --out stills --quality ${{ inputs.quality }} --scale 0.5 --frames "${{ matrix.shard.frames }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-shard-${{ matrix.shard.id }}
+          path: mandel-lottery/stage/stills
+          retention-days: 3
+
+  stills-sheet:
+    needs: stills-shard
+    if: ${{ inputs.mode == 'stills' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stills-shard-*
+          merge-multiple: true
+          path: stills
+      - name: Build 44-shot preview contact sheet
+        run: |
+          python3 -m pip install --quiet pillow || true
+          python3 - << 'EOF'
+          import glob, os
+          from PIL import Image, ImageDraw
+          files = sorted(glob.glob('stills/f*.jpg'))
+          imgs = [Image.open(f) for f in files]
+          cols = 8
+          rows = (len(imgs) + cols - 1) // cols
+          w, h = imgs[0].size
+          sheet = Image.new('RGB', (cols * w, rows * h), (18, 18, 22))
+          draw = ImageDraw.Draw(sheet)
+          for i, (f, im) in enumerate(zip(files, imgs)):
+              x, y = (i % cols) * w, (i // cols) * h
+              sheet.paste(im, (x, y))
+              draw.rectangle([x + 6, y + 6, x + 130, y + 34], fill=(0, 0, 0))
+              draw.text((x + 12, y + 12), f"s{i+1:02d} ({os.path.basename(f)[:-4]})", fill=(255, 220, 90))
+          sheet.save('stills/contact_sheet.jpg', quality=92)
+          print(f'Saved contact_sheet.jpg ({len(imgs)} shots)')
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-contact-sheet
+          path: stills/contact_sheet.jpg
+
+  render-shard:
+    needs: export
+    if: ${{ inputs.mode == 'full' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard:
+          - { id: 0,  range: '0-169' }
+          - { id: 1,  range: '170-339' }
+          - { id: 2,  range: '340-509' }
+          - { id: 3,  range: '510-679' }
+          - { id: 4,  range: '680-849' }
+          - { id: 5,  range: '850-1019' }
+          - { id: 6,  range: '1020-1189' }
+          - { id: 7,  range: '1190-1359' }
+          - { id: 8,  range: '1360-1529' }
+          - { id: 9,  range: '1530-1699' }
+          - { id: 10, range: '1700-1869' }
+          - { id: 11, range: '1870-2039' }
+          - { id: 12, range: '2040-2209' }
+          - { id: 13, range: '2210-2379' }
+          - { id: 14, range: '2380-2534' }
+          - { id: 15, range: '2535-2689' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          name: export-data
+          path: mandel-lottery/stage/data
+      - name: Install Playwright & Chromium
+        working-directory: mandel-lottery/stage
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install chromium
+      - name: Render shard ${{ matrix.shard.id }} (${{ matrix.shard.range }})
+        working-directory: mandel-lottery/stage
+        run: |
+          python3 build.py
+          node render.mjs --data data --out frames --quality ${{ inputs.quality }} --frames "${{ matrix.shard.range }}" --resume
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-shard-${{ matrix.shard.id }}
+          path: mandel-lottery/stage/frames
+          retention-days: 3
+
+  stitch:
+    needs: render-shard
+    if: ${{ inputs.mode == 'full' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-shard-*
+          merge-multiple: true
+          path: mandel-lottery/stage/frames
+      - name: Stitch MP4 + face glow (screen 0.4) + supplied narration
+        working-directory: mandel-lottery/stage
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          VF="format=gbrp,split[a][b];[b]curves=all='0/0 0.5/0 1/1',gblur=sigma=20[g];[a][g]blend=all_mode=screen:all_opacity=0.4,format=yuv420p"
+          if [ -f ../mix.mp3 ]; then
+            ffmpeg -y -framerate 30 -i frames/f%04d.jpg -i ../mix.mp3 -vf "$VF" -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -shortest ../mandel_lottery_final.mp4
+          else
+            ffmpeg -y -framerate 30 -i frames/f%04d.jpg -vf "$VF" -c:v libx264 -preset medium -crf 18 ../mandel_lottery_final.mp4
+          fi
+          ls -lh ../mandel_lottery_final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandel-lottery-video
+          path: mandel-lottery/mandel_lottery_final.mp4
