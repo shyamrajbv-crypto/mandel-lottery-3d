@@ -39,4 +39,4 @@ const SUN_ANGLE = rad(12);   // soft shadow size
 sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025;
 Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.camera.updateProjectionMatrix();
 S.add(sun, sun.target);
-const fill = new THREE.RectAreaLight(new THREE.Color(0.85, 0.9, 1.0), 350 / (Math.PI * 36), 6, 6); fill.position.set(0, 4, 9); S.add(fill);
+const fill = new THREE.RectAreaLight(new THREE.Color(0.58, 0.72, 1.0), 110 / (Math.PI * 36), 8, 8); fill.position.set(0, 5, 10); S.add(fill);

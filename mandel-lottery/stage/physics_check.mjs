@@ -4,10 +4,10 @@ import { TOTAL, FPS, SHOTS, shotAt, camAt, actorsAt } from './web/story.js';
 
 const SET_X = { study: 0, warehouse: 60, store: 120, hq: 180 };
 const ROOM_BOUNDS = {
-  study:     { hx: 4.5, hz: 4.0, h: 3.55 },
-  warehouse: { hx: 5.1, hz: 4.2, h: 3.75 },
-  store:     { hx: 4.9, hz: 4.0, h: 3.55 },
-  hq:        { hx: 4.7, hz: 4.0, h: 3.55 },
+  study:     { hx: 7.8, hz: 6.8, h: 5.7 },
+  warehouse: { hx: 8.8, hz: 7.2, h: 6.0 },
+  store:     { hx: 8.2, hz: 6.8, h: 5.7 },
+  hq:        { hx: 8.0, hz: 6.8, h: 5.7 },
 };
 
 const assets = JSON.parse(fs.readFileSync(new URL('./assets/assets.json', import.meta.url), 'utf8'));

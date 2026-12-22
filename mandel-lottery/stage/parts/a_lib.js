@@ -18,7 +18,7 @@ const INKX = +arg('ink', 2.6);
 const DEMO = Q.has('demo');
 const ASPECT = arg('aspect', '9:16');   // 9:16 Shorts or 16:9 longform
 const [W, H] = (ASPECT === '9:16' ? [1080, 1920] : [1920, 1080]).map((v) => Math.round(v * SCALE));
-const EXPOSURE = 2 ** 0.45;
+const EXPOSURE = 2 ** 0.08;
 
 RectAreaLightUniformsLib.init();
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });

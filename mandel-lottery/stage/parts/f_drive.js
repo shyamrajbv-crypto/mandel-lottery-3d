@@ -27,6 +27,7 @@ async function apply(f, st) {
   for (const [k, g] of Object.entries(SETS)) show(g, k === setname);
   for (const o of NOCEIL) o.visible = false;
   const [c, s, e, col, hdri] = SET_LOOK[setname]; setWorld(c, s, hdri); sun.intensity = e; sun.color.setRGB(...col);
+  S.fog = new THREE.FogExp2(hexc(c), setname === 'warehouse' ? 0.032 : setname === 'hq' ? 0.03 : 0.02);
   const sx = SET_X[setname]; fill.position.set(sx, 4, 9); fill.lookAt(sx, 4 - 0.342, 9 - 0.94); FXG.position.set(sx, 0, 0);
   sunHome.set(sx, 0, -3); sun.target.position.copy(sunHome);
   animate_sets(f, setname);

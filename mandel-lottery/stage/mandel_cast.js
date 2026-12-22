@@ -74,7 +74,7 @@ export function drawActor(g, who, opts = {}) {
   // Center card at (300, 975) soles in the 600x1000 design canvas
   g.save();
   g.translate(300, 975);
-  const sc = opts.scale || 1.48;
+  const sc = opts.scale || 0.98;
   g.scale(sc, sc);
   rick(g, o, opts);
   g.restore();
