@@ -385,7 +385,7 @@ function pillar(parent, x, z, h, col = '#3b2e26') {
 // ============================================================================
 SET_X.study = 0; const SD = grp('set_study', { loc: [0, 0, 0] }); SETS.study = SD;
 SET_LOOK.study = ['#24344e', 0.42, 2.8, [1.0, 0.78, 0.52], 'hdri_study'];
-room(SD, 16.0, 14.0, 5.8, mat_pbr('blue_plaster', { rep: [5, 3], tint: '#9fb8d4' }), mat_pbr('planks', { rep: [6, 6], tint: '#d4ba9e' }), '#1a2433', '#c89b4b');
+room(SD, 16.0, 14.0, 7.6, mat_pbr('blue_plaster', { rep: [5, 4], tint: '#9fb8d4' }), mat_pbr('planks', { rep: [6, 6], tint: '#d4ba9e' }), '#1a2433', '#c89b4b');
 obj('wainscot_b', g_box(16.0, 1.15, 0.08), mat_toon('#3e2a1f', 0.72), { loc: [0, 0.575, -6.95], parent: SD, ink: 0.006 });
 obj('wainscot_rail', g_box(16.0, 0.09, 0.12), mat_toon('#d9b55a', 0.42), { loc: [0, 1.16, -6.92], parent: SD, ink: 0.005 });
 
@@ -416,7 +416,7 @@ place_model('frame', { loc: [-2.5, 2.55, -6.82], height: 1.0, parent: SD, ink: 0
 place_model('clock', { loc: [2.5, 3.85, -6.82], height: 0.68, parent: SD, ink: 0.006 });
 
 make_sign(SD, 'sign_math', 3.9, 1.95, [0, 3.05, -6.8], [0, 0, 0], '#c89b4b');
-hang_ind_lamp(SD, 0, -1.8, 5.8, 1.35, 320, [1.0, 0.84, 0.58], '#ffd88a', 0.18);
+hang_ind_lamp(SD, 0, -1.8, 5.8, 1.35, 320, [1.0, 0.84, 0.58], '#ffd88a', 0.12);
 hang_ind_lamp(SD, -3.8, -3.2, 5.8, 1.45, 160, [0.65, 0.82, 1.0], '#85beff', 0.1);
 hang_ind_lamp(SD, 3.8, -3.2, 5.8, 1.45, 160, [1.0, 0.86, 0.65], '#ffd485', 0.1);
 
@@ -425,7 +425,7 @@ hang_ind_lamp(SD, 3.8, -3.2, 5.8, 1.45, 160, [1.0, 0.86, 0.65], '#ffd485', 0.1);
 // ============================================================================
 SET_X.warehouse = 60; const WH = grp('set_warehouse', { loc: [60, 0, 0] }); SETS.warehouse = WH;
 SET_LOOK.warehouse = ['#1c2736', 0.38, 2.6, [0.78, 0.9, 1.0], 'hdri_warehouse'];
-room(WH, 18.0, 14.8, 6.2, mat_pbr('red_brick', { rep: [6, 3], tint: '#c29c8e' }), mat_pbr('concrete', { rep: [6, 6], tint: '#b5bec7' }), '#1b2029', '#d99a3a');
+room(WH, 18.0, 14.8, 8.0, mat_pbr('red_brick', { rep: [6, 4], tint: '#c29c8e' }), mat_pbr('concrete', { rep: [6, 6], tint: '#b5bec7' }), '#1b2029', '#d99a3a');
 
 for (const px of [-6.0, -3.0, 3.0, 6.0]) pillar(WH, px, -6.9, 6.2, '#2d343f');
 tall_window(WH, [-5.0, 3.55, -7.28], 0, 3.4, 3.1, '#8fd1ff', '#8ad0ff', 0.25);
@@ -448,19 +448,19 @@ for (const dx of [-2.4, 0.0, 2.4]) {
 }
 place_model('plant', { loc: [6.4, 0, -2.0], height: 1.4, parent: WH, ink: 0.006 });
 place_model('plant', { loc: [-6.4, 0, -2.0], height: 1.4, parent: WH, ink: 0.006 });
-const WH_CLOCK = place_model('clock', { loc: [0.0, 4.45, -7.25], height: 0.78, parent: WH, ink: 0.006 });
-make_sign(WH, 'sign_fund', 4.6, 1.7, [0, 3.05, -7.25], [0, 0, 0], '#d99a3a');
+const WH_CLOCK = place_model('clock', { loc: [0.0, 5.2, -7.25], height: 0.78, parent: WH, ink: 0.006 });
+make_sign(WH, 'sign_fund', 4.6, 1.7, [0, 3.85, -7.25], [0, 0, 0], '#d99a3a');
 
-hang_ind_lamp(WH, -3.4, -2.2, 6.2, 1.5, 300, [1.0, 0.88, 0.68], '#ffda94', 0.18);
-hang_ind_lamp(WH, 0.0, -1.9, 6.2, 1.4, 280, [0.76, 0.92, 1.0], '#8dd2ff', 0.16);
-hang_ind_lamp(WH, 3.4, -2.2, 6.2, 1.5, 300, [1.0, 0.88, 0.68], '#ffda94', 0.18);
+hang_ind_lamp(WH, -3.4, -2.2, 6.2, 1.5, 300, [1.0, 0.88, 0.68], '#ffda94', 0.12);
+hang_ind_lamp(WH, 0.0, -1.9, 6.2, 1.4, 280, [0.76, 0.92, 1.0], '#8dd2ff', 0.11);
+hang_ind_lamp(WH, 3.4, -2.2, 6.2, 1.5, 300, [1.0, 0.88, 0.68], '#ffda94', 0.12);
 
 // ============================================================================
 // SET 3: 1992 VIRGINIA GROCERY "LUCKY STOP" (X = 120) — Open sunlit storefront
 // ============================================================================
 SET_X.store = 120; const ST = grp('set_store', { loc: [120, 0, 0] }); SETS.store = ST;
 SET_LOOK.store = ['#3b5d85', 0.56, 3.1, [1.0, 0.9, 0.72], 'hdri_store'];
-room(ST, 16.8, 14.0, 5.8, mat_toon('#ede1c2', 0.78), mat_pbr('store_tile', { rep: [9, 9] }), '#2c3540', '#d9433a');
+room(ST, 16.8, 14.0, 7.6, mat_toon('#ede1c2', 0.78), mat_pbr('store_tile', { rep: [9, 9] }), '#2c3540', '#d9433a');
 obj('stripe_r', g_box(16.8, 0.28, 0.06), mat_toon('#d9433a', 0.55), { loc: [0, 1.45, -6.94], parent: ST, ink: 0.004 });
 obj('stripe_t', g_box(16.8, 0.18, 0.06), mat_toon('#2e7d6f', 0.55), { loc: [0, 1.18, -6.94], parent: ST, ink: 0.004 });
 
@@ -485,7 +485,7 @@ place_model('suitcase', { loc: [-1.45, 0, -0.85], rot: [0, 0.45, 0], height: 0.4
 
 make_sign(ST, 'sign_store', 4.6, 1.65, [-0.5, 3.65, -6.82], [0, 0, 0], '#c92a2a');
 make_sign(ST, 'sign_limit', 2.4, 1.0, [3.2, 3.3, -6.78], [0, -0.08, -0.04], '#1c181a');
-hang_ind_lamp(ST, 0, -1.5, 5.8, 1.35, 330, [1.0, 0.9, 0.72], '#ffe59c', 0.17);
+hang_ind_lamp(ST, 0, -1.5, 5.8, 1.35, 330, [1.0, 0.9, 0.72], '#ffe59c', 0.11);
 hang_ind_lamp(ST, -3.8, -2.2, 5.8, 1.45, 200, [1.0, 0.94, 0.8], '#fff0bd', 0.12);
 hang_ind_lamp(ST, 3.8, -2.2, 5.8, 1.45, 200, [1.0, 0.94, 0.8], '#fff0bd', 0.12);
 
@@ -494,7 +494,7 @@ hang_ind_lamp(ST, 3.8, -2.2, 5.8, 1.45, 200, [1.0, 0.94, 0.8], '#fff0bd', 0.12);
 // ============================================================================
 SET_X.hq = 180; const HQ = grp('set_hq', { loc: [180, 0, 0] }); SETS.hq = HQ;
 SET_LOOK.hq = ['#172030', 0.36, 2.7, [0.95, 0.86, 0.7], 'hdri_hq'];
-room(HQ, 16.4, 14.0, 5.8, mat_pbr('red_brick', { rep: [5, 3], tint: '#8e9eb0' }), mat_pbr('planks', { rep: [6, 6], tint: '#9e8268' }), '#141a24', '#e0b04a');
+room(HQ, 16.4, 14.0, 7.6, mat_pbr('red_brick', { rep: [5, 4], tint: '#8e9eb0' }), mat_pbr('planks', { rep: [6, 6], tint: '#9e8268' }), '#141a24', '#e0b04a');
 obj('hq_panel', g_box(16.4, 1.35, 0.08), mat_toon('#222e42', 0.65), { loc: [0, 0.675, -6.94], parent: HQ, ink: 0.006 });
 
 for (const px of [-5.2, -2.6, 2.6, 5.2]) pillar(HQ, px, -6.5, 5.8, '#263144');
@@ -518,7 +518,7 @@ place_model('clock', { loc: [3.4, 2.65, -6.82], height: 0.68, parent: HQ, ink: 0
 
 make_sign(HQ, 'sign_law', 3.9, 1.95, [0, 3.35, -6.8], [0, 0, 0], '#c9a24b');
 const HQ_CHECK = make_sign(HQ, 'sign_check', 3.1, 1.28, [0, 2.35, -3.55], [0, 0, 0.02], '#1b5e20');
-hang_ind_lamp(HQ, 0, -1.9, 5.8, 1.35, 360, [1.0, 0.88, 0.64], '#ffdf8c', 0.22);
+hang_ind_lamp(HQ, 0, -1.9, 5.8, 1.35, 360, [1.0, 0.88, 0.64], '#ffdf8c', 0.12);
 hang_ind_lamp(HQ, -3.6, -2.5, 5.8, 1.5, 180, [0.62, 0.8, 1.0], '#7ab8ff', 0.12);
 hang_ind_lamp(HQ, 3.6, -2.5, 5.8, 1.5, 180, [1.0, 0.85, 0.62], '#ffd27a', 0.12);
 

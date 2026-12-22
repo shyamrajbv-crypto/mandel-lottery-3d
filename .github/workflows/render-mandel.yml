@@ -125,22 +125,26 @@ jobs:
       max-parallel: 20
       matrix:
         shard:
-          - { id: 0,  range: '0-169' }
-          - { id: 1,  range: '170-339' }
-          - { id: 2,  range: '340-509' }
-          - { id: 3,  range: '510-679' }
-          - { id: 4,  range: '680-849' }
-          - { id: 5,  range: '850-1019' }
-          - { id: 6,  range: '1020-1189' }
-          - { id: 7,  range: '1190-1359' }
-          - { id: 8,  range: '1360-1529' }
-          - { id: 9,  range: '1530-1699' }
-          - { id: 10, range: '1700-1869' }
-          - { id: 11, range: '1870-2039' }
-          - { id: 12, range: '2040-2209' }
-          - { id: 13, range: '2210-2379' }
-          - { id: 14, range: '2380-2534' }
-          - { id: 15, range: '2535-2689' }
+          - { id: 0,  range: '0-134' }
+          - { id: 1,  range: '135-269' }
+          - { id: 2,  range: '270-404' }
+          - { id: 3,  range: '405-539' }
+          - { id: 4,  range: '540-674' }
+          - { id: 5,  range: '675-809' }
+          - { id: 6,  range: '810-944' }
+          - { id: 7,  range: '945-1079' }
+          - { id: 8,  range: '1080-1214' }
+          - { id: 9,  range: '1215-1349' }
+          - { id: 10, range: '1350-1484' }
+          - { id: 11, range: '1485-1619' }
+          - { id: 12, range: '1620-1754' }
+          - { id: 13, range: '1755-1889' }
+          - { id: 14, range: '1890-2024' }
+          - { id: 15, range: '2025-2159' }
+          - { id: 16, range: '2160-2294' }
+          - { id: 17, range: '2295-2429' }
+          - { id: 18, range: '2430-2559' }
+          - { id: 19, range: '2560-2689' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
