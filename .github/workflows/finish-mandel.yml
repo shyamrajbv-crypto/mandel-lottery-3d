@@ -1,0 +1,113 @@
+name: Finish Missing 3 Shards & Stitch Mandel Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: 'Samples per frame (16 = exact match to other 17 shards, 4 = faster)'
+        required: true
+        default: '8'
+        type: choice
+        options:
+          - '16'
+          - '8'
+          - '4'
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright & Chromium
+        working-directory: mandel-lottery/stage
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install chromium
+      - name: Export story frames (2690 @ 30fps), character cards & textures
+        working-directory: mandel-lottery/stage
+        run: node export.mjs data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: export-data-finish
+          path: mandel-lottery/stage/data
+          retention-days: 3
+
+  render-missing:
+    needs: export
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        sub:
+          - { id: '1a', range: '135-179' }
+          - { id: '1b', range: '180-224' }
+          - { id: '1c', range: '225-269' }
+          - { id: '4a', range: '540-584' }
+          - { id: '4b', range: '585-629' }
+          - { id: '4c', range: '630-674' }
+          - { id: '6a', range: '810-854' }
+          - { id: '6b', range: '855-899' }
+          - { id: '6c', range: '900-944' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          name: export-data-finish
+          path: mandel-lottery/stage/data
+      - name: Install Playwright & Chromium
+        working-directory: mandel-lottery/stage
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install chromium
+      - name: Render missing sub-shard ${{ matrix.sub.id }} (${{ matrix.sub.range }})
+        working-directory: mandel-lottery/stage
+        run: |
+          python3 build.py
+          node render.mjs --data data --out frames --quality standard --samples ${{ inputs.samples }} --frames "${{ matrix.sub.range }}" --resume
+      - uses: actions/upload-artifact@v4
+        with:
+          name: missing-sub-${{ matrix.sub.id }}
+          path: mandel-lottery/stage/frames
+          retention-days: 3
+
+  stitch:
+    needs: render-missing
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: missing-sub-*
+          merge-multiple: true
+          path: mandel-lottery/stage/frames
+      - name: Download 17 completed shards from run 50983395792
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _old_shards
+          gh run download 50983395792 -p "frames-shard-*" -D _old_shards
+          find _old_shards -name "f*.jpg" -exec mv {} mandel-lottery/stage/frames/ \;
+          rm -rf _old_shards
+          COUNT=$(ls mandel-lottery/stage/frames/f*.jpg | wc -l)
+          echo "Total frames collected: $COUNT / 2690"
+      - name: Stitch final MP4 + face glow (screen 0.4) + mastered voiceover
+        working-directory: mandel-lottery/stage
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          VF="format=gbrp,split[a][b];[b]curves=all='0/0 0.5/0 1/1',gblur=sigma=20[g];[a][g]blend=all_mode=screen:all_opacity=0.4,format=yuv420p"
+          ffmpeg -y -framerate 30 -i frames/f%04d.jpg -i ../mix.mp3 -vf "$VF" -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -shortest ../mandel_lottery_final.mp4
+          ls -lh ../mandel_lottery_final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandel-lottery-video
+          path: mandel-lottery/mandel_lottery_final.mp4
